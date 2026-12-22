@@ -3,7 +3,7 @@
 Who should a counsellor contact first? Decision tree, bagging, random forest, AdaBoost and gradient boosting
 compared at two moments (admission and after semester 1), served by a FastAPI app.
 
-**Live site:** _add your Render link here_
+**Live site:** https://early-signal-bright.onrender.com
 **Report:** [report/Early_Signal_Report.pdf](report/Early_Signal_Report.pdf)
 
 | Stage | Chosen model | CV AUC | Test AUC |
