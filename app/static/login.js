@@ -7,6 +7,17 @@ fetch("/api/demo").then(r => r.json()).then(d => {
   const hint = document.querySelector("#hint");
   hint.textContent = `Demo account: ${d.username} / ${d.password}`;
   hint.hidden = false;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.id = "usedemo";
+  button.className = "pill";
+  button.textContent = "Sign in with demo account";
+  hint.after(button);
+  button.onclick = () => {
+    form.elements.username.value = d.username;
+    form.elements.password.value = d.password;
+    form.requestSubmit();
+  };
 }).catch(() => {});
 
 form.onsubmit = async e => {
@@ -14,7 +25,7 @@ form.onsubmit = async e => {
   error.hidden = true;
   try {
     const res = await fetch("/api/login", {method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify(Object.fromEntries(new FormData(form)))});
+      body: JSON.stringify({username: form.elements.username.value.trim(), password: form.elements.password.value})});
     if (res.ok) return location.assign("/");
     error.textContent = (await res.json()).detail;
   } catch (err) {
