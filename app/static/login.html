@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Sign in - Early Signal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="wrap">
+  <form class="card login" id="login">
+    <h1>Early <span class="glow">Signal</span></h1>
+    <p class="muted">Sign in to see which students may need help.</p>
+    <label>Username<input name="username" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <p><button class="go">Sign in</button></p>
+    <p id="error" role="alert" class="tag bad" hidden></p>
+    <p id="hint" class="muted" hidden></p>
+  </form>
+</main>
+<script src="/static/login.js"></script>
+</body>
+</html>
